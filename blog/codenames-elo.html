@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building an Elo dashboard for weekly Codenames | Tanner Thyes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="antialiased selection:bg-gray-700 selection:text-white">
+
+    <!-- Frosted Navigation -->
+    <nav class="fixed top-0 w-full z-50 frosted-nav">
+        <div class="max-w-5xl mx-auto px-6 py-3.5 flex justify-between items-center text-sm font-medium text-gray-300">
+            <a href="../index.html" class="text-white font-semibold tracking-tight px-2 py-1 -mx-2 rounded-lg hover:opacity-90">
+                Tanner Thyes
+            </a>
+
+            <div class="hidden md:flex items-center space-x-2">
+                <a href="../index.html" class="px-3.5 py-1.5 rounded-full text-gray-300 hover:text-white hover:bg-white/5">Overview</a>
+                <a href="../resume.html" class="px-3.5 py-1.5 rounded-full text-gray-300 hover:text-white hover:bg-white/5">Resume</a>
+                <a href="../projects/index.html" class="px-3.5 py-1.5 rounded-full text-gray-300 hover:text-white hover:bg-white/5">Projects</a>
+                <a href="index.html" aria-current="page" class="px-3.5 py-1.5 rounded-full bg-white/10 text-white font-semibold">Journal</a>
+            </div>
+
+            <a href="mailto:contact@example.com" class="hidden md:inline-flex items-center px-4 py-1.5 rounded-full bg-white text-black text-xs font-semibold hover:bg-gray-200">
+                Contact
+            </a>
+
+            <button id="mobile-menu-btn" aria-expanded="false" aria-label="Toggle navigation menu" class="md:hidden p-2 -mr-2 text-gray-300 hover:text-white focus:outline-none cursor-pointer">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden frosted-nav border-t border-white/10">
+            <div class="flex flex-col px-6 py-5 space-y-3 text-center text-base">
+                <a href="../index.html" class="py-2 rounded-xl text-gray-300 hover:text-white">Overview</a>
+                <a href="../resume.html" class="py-2 rounded-xl text-gray-300 hover:text-white">Resume</a>
+                <a href="../projects/index.html" class="py-2 rounded-xl text-gray-300 hover:text-white">Projects</a>
+                <a href="index.html" class="py-2 rounded-xl bg-white/10 text-white font-semibold">Journal</a>
+                <a href="mailto:contact@example.com" class="py-2.5 mt-2 rounded-full bg-white text-black font-semibold">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Article Container -->
+    <main class="min-h-screen px-6 pt-32 pb-20">
+        <article class="max-w-3xl mx-auto apple-card p-8 md:p-12 reveal-up">
+            <a href="index.html" class="inline-flex items-center text-sm text-[#86868b] hover:text-white transition-colors mb-8">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                Back to Journal
+            </a>
+
+            <div class="flex items-center space-x-3 text-xs font-semibold uppercase tracking-wider mb-4">
+                <span class="text-blue-400">Projects</span>
+                <span class="text-zinc-600">&bull;</span>
+                <span class="text-[#86868b]">Dec 2026</span>
+            </div>
+
+            <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-white mb-8">
+                Building an Elo dashboard for weekly Codenames
+            </h1>
+
+            <div class="text-lg md:text-xl leading-relaxed text-[#d2d2d7] space-y-6">
+                <p>
+                    After graduating from college, my friends and I started getting online once a week to play board games and stay in touch. Because none of us are particularly good at keeping things casual, those weekly Codenames sessions turned competitive fast. Since I grew up playing a lot of chess and chasing Elo ratings<sup id="ref1" class="scroll-mt-28"><a href="#fn1" class="text-blue-400 hover:text-blue-300 font-semibold px-0.5">1</a></sup>, building a rating system to track who was best at each part of the game felt like a natural side project.
+                </p>
+
+                <p>
+                    Stopping at a basic Elo number and a leaderboard would have been the most practical approach, though it also felt a little too simple. Once I was already logging match results, I wanted to see how far I could push the analytics on the live dashboard at <a href="https://bcnt.site" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline">bcnt.site</a> (the source code is on <a href="https://github.com/tannerjthyes/Games-Elo" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline">GitHub</a>, and I have a summary over on my <a href="../projects/index.html" class="text-blue-400 hover:underline">projects page</a>). The system tracks separate Spymaster and Operative Elos alongside a rating deviation score to account for sample size, since giving one-word clues and guessing them take completely different skills. Across five tabs, the dashboard also includes an eight-signal logistic model<sup id="ref2" class="scroll-mt-28"><a href="#fn2" class="text-blue-400 hover:text-blue-300 font-semibold px-0.5">2</a></sup> that predicts win probabilities and auto-balances teams before a round starts, a full match history, and live match logging synced through Firebase.
+                </p>
+
+                <p>
+                    My favorite part of the site for a game like Codenames is the teammate chemistry tracker and heatmap. Half the fun of Codenames comes down to whether two people share enough inside jokes and niche references to connect a single clue to three words on the board, and the chemistry matrix puts numbers behind which pairings click. The stats also gave everyone plenty of ammunition for trash talk. By week two, Foster and Casey had already started a rivalry<sup id="ref3" class="scroll-mt-28"><a href="#fn3" class="text-blue-400 hover:text-blue-300 font-semibold px-0.5">3</a></sup> that carried over into every session and kept everyone locked in.
+                </p>
+
+                <!-- Photo -->
+                <div class="my-10">
+                    <figure class="rounded-2xl overflow-hidden bg-zinc-900 border border-white/10">
+                        <img src="../assets/images/college-1.jpg" alt="College Friends at Butler University" loading="lazy" decoding="async" class="w-full h-72 md:h-96 object-cover">
+                        <figcaption class="px-4 py-3 text-xs text-[#86868b] bg-zinc-950/80">
+                            College Friends at Butler University.
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <h2 class="text-2xl md:text-3xl font-bold text-white pt-4">
+                    Where the project goes next
+                </h2>
+
+                <p>
+                    Right now the tracker is built strictly around Codenames, though I suspect we will eventually get tired of playing the same game every week and rotate something new into game night. When that happens, I plan to adapt the rating model to whatever we pick up next. Some of the group also floated the idea of expanding the project to self-host our own game server so we would not have to rely on third-party sites. I decided to skip that route<sup id="ref4" class="scroll-mt-28"><a href="#fn4" class="text-blue-400 hover:text-blue-300 font-semibold px-0.5">4</a></sup>. Rebuilding a game client that already works well felt like duplicating an existing tool, whereas the analytics and team-balancing side was a problem I wanted to solve.
+                </p>
+            </div>
+
+            <!-- Article Footnotes -->
+            <footer class="mt-14 pt-8 border-t border-white/10 text-sm text-[#86868b]">
+                <ol class="list-decimal list-inside space-y-3 leading-relaxed">
+                    <li id="fn1" class="scroll-mt-28">
+                        The Elo rating system was originally created by Arpad Elo for chess to calculate the relative skill levels of players in zero-sum games. <a href="#ref1" aria-label="Back to reference 1" class="text-blue-400 hover:text-blue-300 ml-1">↩︎</a>
+                    </li>
+                    <li id="fn2" class="scroll-mt-28">
+                        Training an eight-signal logistic regression model to decide who gives clues in a party word game is arguably overkill, which made it a lot more fun to build. <a href="#ref2" aria-label="Back to reference 2" class="text-blue-400 hover:text-blue-300 ml-1">↩︎</a>
+                    </li>
+                    <li id="fn3" class="scroll-mt-28">
+                        Nothing brings out a pure statistical debate faster than someone losing two games in a row and immediately blaming the team-balancing algorithm. <a href="#ref3" aria-label="Back to reference 3" class="text-blue-400 hover:text-blue-300 ml-1">↩︎</a>
+                    </li>
+                    <li id="fn4" class="scroll-mt-28">
+                        Using existing browser implementations keeps the project focused on match analytics, Firebase sync, and rating math. <a href="#ref4" aria-label="Back to reference 4" class="text-blue-400 hover:text-blue-300 ml-1">↩︎</a>
+                    </li>
+                </ol>
+            </footer>
+        </article>
+    </main>
+
+    <!-- Site Footer -->
+    <footer class="border-t border-gray-800/50 py-12 px-6">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center text-sm text-[#86868b]">
+            <p class="mb-4 md:mb-0">&copy; 2026 Tanner Thyes. All rights reserved.</p>
+            <div class="flex space-x-6">
+                <a href="https://github.com/tannerjthyes" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
+                <a href="#" class="hover:text-white transition-colors">LinkedIn</a>
+                <a href="#" class="hover:text-white transition-colors">Twitter / X</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
