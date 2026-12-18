@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starting a homelab on my seventh-grade PC | Tanner Thyes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="antialiased selection:bg-gray-700 selection:text-white">
+
+    <!-- Frosted Navigation -->
+    <nav class="fixed top-0 w-full z-50 frosted-nav">
+        <div class="max-w-5xl mx-auto px-6 py-3.5 flex justify-between items-center text-sm font-medium text-gray-300">
+            <a href="../index.html" class="text-white font-semibold tracking-tight px-2 py-1 -mx-2 rounded-lg hover:opacity-90">
+                Tanner Thyes
+            </a>
+
+            <div class="hidden md:flex items-center space-x-2">
+                <a href="../index.html" class="px-3.5 py-1.5 rounded-full text-gray-300 hover:text-white hover:bg-white/5">Overview</a>
+                <a href="../resume.html" class="px-3.5 py-1.5 rounded-full text-gray-300 hover:text-white hover:bg-white/5">Resume</a>
+                <a href="../projects/index.html" class="px-3.5 py-1.5 rounded-full text-gray-300 hover:text-white hover:bg-white/5">Projects</a>
+                <a href="index.html" aria-current="page" class="px-3.5 py-1.5 rounded-full bg-white/10 text-white font-semibold">Journal</a>
+            </div>
+
+            <a href="mailto:contact@example.com" class="hidden md:inline-flex items-center px-4 py-1.5 rounded-full bg-white text-black text-xs font-semibold hover:bg-gray-200">
+                Contact
+            </a>
+
+            <button id="mobile-menu-btn" aria-expanded="false" aria-label="Toggle navigation menu" class="md:hidden p-2 -mr-2 text-gray-300 hover:text-white focus:outline-none cursor-pointer">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden frosted-nav border-t border-white/10">
+            <div class="flex flex-col px-6 py-5 space-y-3 text-center text-base">
+                <a href="../index.html" class="py-2 rounded-xl text-gray-300 hover:text-white">Overview</a>
+                <a href="../resume.html" class="py-2 rounded-xl text-gray-300 hover:text-white">Resume</a>
+                <a href="../projects/index.html" class="py-2 rounded-xl text-gray-300 hover:text-white">Projects</a>
+                <a href="index.html" class="py-2 rounded-xl bg-white/10 text-white font-semibold">Journal</a>
+                <a href="mailto:contact@example.com" class="py-2.5 mt-2 rounded-full bg-white text-black font-semibold">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Article Container -->
+    <main class="min-h-screen px-6 pt-32 pb-20">
+        <article class="max-w-3xl mx-auto apple-card p-8 md:p-12 reveal-up">
+            <a href="index.html" class="inline-flex items-center text-sm text-[#86868b] hover:text-white transition-colors mb-8">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                Back to Journal
+            </a>
+
+            <div class="flex items-center space-x-3 text-xs font-semibold uppercase tracking-wider mb-4">
+                <span class="text-blue-400">Homelab</span>
+                <span class="text-zinc-600">&bull;</span>
+                <span class="text-zinc-300">Part 01</span>
+                <span class="text-zinc-600">&bull;</span>
+                <span class="text-[#86868b]">Dec 2026</span>
+            </div>
+
+            <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-white mb-8">
+                Starting a homelab on my seventh-grade PC
+            </h1>
+
+            <div class="text-lg md:text-xl leading-relaxed text-[#d2d2d7] space-y-6">
+                <p>
+                    Whenever someone mentioned running their own server at home, it caught my interest. I never pursued it myself because there was never a clear reason to bother; I had no need for mass local storage for photos, and I did not need a media server like Jellyfin or Plex. Over time, though, curiosity built up. Learning more about infrastructure and getting a real glimpse of sysadmin work felt like too good of a learning opportunity to keep putting off. I still do not know how deep I will take this build or everything I will run on it, so I plan to document the process in parts as I figure it out.
+                </p>
+
+                <p>
+                    The other push came from growing tired of handing everything over to big tech ecosystems. Once your files and subscriptions are locked into one platform, companies can raise prices whenever they want, and those hikes have been happening much more often. Like a lot of people, I would rather own my hardware and media than stay stuck in a permanent rent cycle where you own nothing and pay endlessly to rent it back. There is a privacy angle too. When all of your data sits on a cloud provider's servers, you have no real idea what they are doing with it, which is also why I want to experiment with hosting local AI models down the road. On top of that, current AI tools make it much easier to modify the user interface of open-source projects until they work the exact way I want.
+                </p>
+
+                <p>
+                    I am going into this with some healthy skepticism. Big tech companies run infrastructure that has been around for years and usually works out of the box without you maintaining anything. If something breaks in my homelab, bringing services back up and restoring data falls entirely on me. That convenience is hard to beat, though I hate watching convenience turn into dependence, where you have no realistic exit if a company raises prices again or rewrites its terms of service to scan your photos and files for data mining.
+                </p>
+
+                <h2 class="text-2xl md:text-3xl font-bold text-white pt-4">
+                    From chess to a seventh-grade PC
+                </h2>
+
+                <p>
+                    A big part of why this project excites me is getting back to the integration between hardware and software, which is largely why I studied computer engineering. When someone asks why I picked engineering, my answer usually starts with chess. I grew up playing a lot of it and fell in love with critical thinking and problem solving. There is no flip of a card, roll of a die, or lucky bounce of a ball in chess. Both players start from the exact same position, and beating your opponent comes down to calculation. Engineering gave me that same outlet for solving problems and optimizing systems.
+                </p>
+
+                <p>
+                    The computer side started even earlier. I always liked messing around with phones and computers, waiting for the next software update just to see what changed. It sounds corny, though on a deeper level technology felt like magic to me. Watching the exact same physical thing change overnight and become whatever you wanted it to be hooked me and made me want to understand how all of it worked.
+                </p>
+
+                <p>
+                    In seventh grade, I built my first computer, which I named Titan. I still call PC building an adult Lego set that you get to play with afterward. Building and fixing computers is a hobby I kept up with, and while my setups have evolved a lot since middle school, the basic premise is unchanged. Now, that exact seventh-grade computer is the machine I am repurposing to start my homelab.
+                </p>
+
+                <!-- Photo -->
+                <div class="my-10">
+                    <figure class="rounded-2xl overflow-hidden bg-zinc-900 border border-white/10">
+                        <img src="../assets/images/first-pc.jpeg" alt="Mid-build photo of my first PC, Titan, in 2017" loading="lazy" decoding="async" class="w-full h-72 md:h-96 object-cover">
+                        <figcaption class="px-4 py-3 text-xs text-[#86868b] bg-zinc-950/80">
+                            Building first PC (Titan) 2017.
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <h2 class="text-2xl md:text-3xl font-bold text-white pt-4">
+                    The hardware and initial plan
+                </h2>
+
+                <p>
+                    Inside the Corsair 500D case, Titan is running an Intel Core i7-6700K on an ASUS Z170 PRO GAMING motherboard, 16GB of G.Skill DDR4 RAM, an NVIDIA GTX 1070 Ti Founders Edition, and a Corsair 750W power supply. For storage, it currently has a 1TB Samsung 970 EVO M.2 NVMe drive alongside a 500GB Samsung 850 EVO SSD. My first step is wiping Windows off those drive partitions so the machine can start fresh.
+                </p>
+
+                <p>
+                    On the software side, I plan to start with Proxmox<sup id="ref1" class="scroll-mt-28"><a href="#fn1" class="text-blue-400 hover:text-blue-300 font-semibold px-0.5">1</a></sup> as the operating system so I can spin up virtual machines and containers cleanly. Once that is running, the first services I want to try are Jellyfin<sup id="ref2" class="scroll-mt-28"><a href="#fn2" class="text-blue-400 hover:text-blue-300 font-semibold px-0.5">2</a></sup> for media since Plex has gotten pricey, Immich<sup id="ref3" class="scroll-mt-28"><a href="#fn3" class="text-blue-400 hover:text-blue-300 font-semibold px-0.5">3</a></sup> for photos, and Pi-hole<sup id="ref4" class="scroll-mt-28"><a href="#fn4" class="text-blue-400 hover:text-blue-300 font-semibold px-0.5">4</a></sup> for ad blocking. To reach the server while I am away from home, I plan to set up Tailscale<sup id="ref5" class="scroll-mt-28"><a href="#fn5" class="text-blue-400 hover:text-blue-300 font-semibold px-0.5">5</a></sup> so I can connect back to it from anywhere in the world.
+                </p>
+
+                <p>
+                    A 1TB NVMe drive and a 500GB SSD will obviously not be enough storage for the long term. Right now, this setup is strictly a sandbox to learn the fundamentals and get comfortable with the tools, and I do not plan on moving anything important over yet. Once I have the initial configuration dialed in, the plan is to add much larger hard drives and eventually look into clustering multiple PCs together<sup id="ref6" class="scroll-mt-28"><a href="#fn6" class="text-blue-400 hover:text-blue-300 font-semibold px-0.5">6</a></sup>.
+                </p>
+            </div>
+
+            <!-- Series Roadmap -->
+            <aside class="mt-12 p-6 rounded-2xl bg-zinc-900/60 border border-white/10">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-blue-400">Homelab Series</span>
+                    <span class="text-xs text-[#86868b]">Part 1 of 3</span>
+                </div>
+                <ol class="space-y-3 text-sm">
+                    <li class="flex items-center text-white font-medium">
+                        <span class="w-2 h-2 rounded-full bg-blue-400 mr-3 shrink-0"></span>
+                        <span>Part 01: Starting a homelab on my seventh-grade PC</span>
+                        <span class="ml-auto text-xs text-blue-400 pl-4">Current</span>
+                    </li>
+                    <li class="flex items-center text-[#86868b]">
+                        <span class="w-2 h-2 rounded-full bg-zinc-700 mr-3 shrink-0"></span>
+                        <span>Part 02: Wiping Windows and installing Proxmox</span>
+                        <span class="ml-auto text-xs text-zinc-600 pl-4">Upcoming</span>
+                    </li>
+                    <li class="flex items-center text-[#86868b]">
+                        <span class="w-2 h-2 rounded-full bg-zinc-700 mr-3 shrink-0"></span>
+                        <span>Part 03: Setting up Jellyfin, Immich, Pi-hole, and Tailscale</span>
+                        <span class="ml-auto text-xs text-zinc-600 pl-4">Upcoming</span>
+                    </li>
+                </ol>
+            </aside>
+
+            <!-- Article Footnotes -->
+            <footer class="mt-14 pt-8 border-t border-white/10 text-sm text-[#86868b]">
+                <ol class="list-decimal list-inside space-y-3 leading-relaxed">
+                    <li id="fn1" class="scroll-mt-28">
+                        <a href="https://www.proxmox.com/en/proxmox-virtual-environment/overview" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline">Proxmox VE</a> is an open-source virtualization platform built on Debian Linux that lets you run multiple virtual machines and containers on a single physical machine. <a href="#ref1" aria-label="Back to reference 1" class="text-blue-400 hover:text-blue-300 ml-1">↩︎</a>
+                    </li>
+                    <li id="fn2" class="scroll-mt-28">
+                        <a href="https://jellyfin.org/" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline">Jellyfin</a> is a free, open-source media server for streaming your own movies, shows, and music without subscription tiers or paywalls. <a href="#ref2" aria-label="Back to reference 2" class="text-blue-400 hover:text-blue-300 ml-1">↩︎</a>
+                    </li>
+                    <li id="fn3" class="scroll-mt-28">
+                        <a href="https://immich.app/" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline">Immich</a> is a self-hosted photo and video backup app built as an alternative to Google Photos. In theory, it gives me a clean home for all those unsorted travel RAW files I promised to organize in my first post. <a href="#ref3" aria-label="Back to reference 3" class="text-blue-400 hover:text-blue-300 ml-1">↩︎</a>
+                    </li>
+                    <li id="fn4" class="scroll-mt-28">
+                        <a href="https://pi-hole.net/" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline">Pi-hole</a> runs as a local DNS sinkhole on your network, blocking ad and tracking domains across every connected device before they load. <a href="#ref4" aria-label="Back to reference 4" class="text-blue-400 hover:text-blue-300 ml-1">↩︎</a>
+                    </li>
+                    <li id="fn5" class="scroll-mt-28">
+                        <a href="https://tailscale.com/" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline">Tailscale</a> creates a private mesh VPN over WireGuard so you can reach your home network from anywhere without opening ports on your router. <a href="#ref5" aria-label="Back to reference 5" class="text-blue-400 hover:text-blue-300 ml-1">↩︎</a>
+                    </li>
+                    <li id="fn6" class="scroll-mt-28">
+                        A completely reasonable excuse to buy more used desktop hardware while telling yourself it is strictly for high availability and learning. <a href="#ref6" aria-label="Back to reference 6" class="text-blue-400 hover:text-blue-300 ml-1">↩︎</a>
+                    </li>
+                </ol>
+            </footer>
+        </article>
+    </main>
+
+    <!-- Site Footer -->
+    <footer class="border-t border-gray-800/50 py-12 px-6">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center text-sm text-[#86868b]">
+            <p class="mb-4 md:mb-0">&copy; 2026 Tanner Thyes. All rights reserved.</p>
+            <div class="flex space-x-6">
+                <a href="https://github.com/tannerjthyes" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
+                <a href="#" class="hover:text-white transition-colors">LinkedIn</a>
+                <a href="#" class="hover:text-white transition-colors">Twitter / X</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
